@@ -22,14 +22,15 @@
 ## Current milestone
 - Phase 1: landing page, shared layout, PDO connection and initial database schema.
 - Phase 2: registration, login, logout, PHP sessions, CSRF-protected forms, session-aware navigation and a starter dashboard.
+- Phase 3: worker profile editing, curated skills, profile and portfolio image uploads, public worker directory, search filters and public worker detail pages.
 
 The worker directory, task directory and profile setup links are planned for upcoming milestones.
 
 ## Planned build order
 1. Database connection test and shared layout.
 2. Registration, login, logout and PHP sessions. (implemented)
-3. Worker profiles, skills and portfolio uploads.
-4. Worker directory and filters.
+3. Worker profiles, skills and portfolio uploads. (implemented)
+4. Worker directory, worker detail pages and skill/location filters. (implemented)
 5. Task posting, browsing and proposals.
 6. Direct hire requests and assignments.
 7. Work submission, payment status and reviews.

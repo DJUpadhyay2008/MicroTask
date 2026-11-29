@@ -45,3 +45,22 @@ The worker directory, task directory and profile setup links are planned for upc
 - Enforce permissions on the server for every protected action.
 - Validate uploaded file type, size and generated filename; never trust the original filename.
 - Add CSRF protection to state-changing forms before production use.
+
+
+## Demo dataset (fictional test accounts)
+
+Run `database/seed_demo_data.sql` in phpMyAdmin after importing `database/microtask_db.sql`. The seed creates:
+- 200 customer accounts and 100 worker accounts (300 total).
+- 100 worker profiles with Vadodara localities, skills, experience, availability and starting prices.
+- 300 portfolio samples using local SVG artwork in `assets/demo-portfolio/`.
+- 300 completed sample tasks and assignments, approved submissions, paid payment records, and 600 two-way reviews.
+
+The seed is designed to be re-run without duplicating its demo accounts, portfolio entries, tasks, assignments, submissions, payments or reviews.
+
+**Shared demo password:** `MicroTaskDemo2026!`
+
+**Customer login pattern:** `customer001@microtask.test` through `customer200@microtask.test`
+
+**Worker login pattern:** `worker001@microtask.test` through `worker100@microtask.test`
+
+The complete list of fictional names, emails, roles and the shared demo password is in `database/demo_credentials.csv`. These are local-only demo credentials and cannot receive email. Do not use this password for real accounts.

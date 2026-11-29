@@ -36,7 +36,7 @@ require_once __DIR__ . '/includes/header.php';
         </div>
     </section>
 
-    <section class="section container">
+    <section class="section container" id="how-it-works">
         <div class="section-heading">
             <div><span class="eyebrow">ONE PLATFORM, TWO DIRECTIONS</span><h2>How MicroTask works</h2></div>
             <p>Whether you need help or want to offer your skills, you can get started your way.</p>

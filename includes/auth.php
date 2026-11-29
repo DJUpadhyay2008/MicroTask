@@ -26,7 +26,7 @@ function requireLogin(): void
 {
     if (!isLoggedIn()) {
         setFlash('error', 'Please log in to continue.');
-        header('Location: login.php');
+        header('Location: /MicroTask/login.php');
         exit;
     }
 }

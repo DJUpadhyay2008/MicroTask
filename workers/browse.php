@@ -8,7 +8,7 @@ $sql="SELECT u.user_id,u.full_name,u.area,u.bio,u.profile_photo,wp.headline,wp.e
  FROM worker_profiles wp JOIN users u ON u.user_id=wp.user_id
  LEFT JOIN user_skills us ON us.user_id=u.user_id LEFT JOIN skills s ON s.skill_id=us.skill_id
  WHERE u.status='active' AND wp.is_available=1";$params=[];
-if($search!==''){$sql.=" AND (u.full_name LIKE :q OR wp.headline LIKE :q OR u.bio LIKE :q OR s.skill_name LIKE :q)";$params['q']='%'.$search.'%';}
+if($search!==''){$sql.=" AND (u.full_name LIKE :q1 OR wp.headline LIKE :q2 OR u.bio LIKE :q3 OR s.skill_name LIKE :q4)";$term='%'.$search.'%';$params['q1']=$term;$params['q2']=$term;$params['q3']=$term;$params['q4']=$term;}
 if($area!==''){$sql.=" AND u.area LIKE :area";$params['area']='%'.$area.'%';}
 if($skill!==''){$sql.=" AND EXISTS(SELECT 1 FROM user_skills x JOIN skills y ON y.skill_id=x.skill_id WHERE x.user_id=u.user_id AND y.skill_name=:skill)";$params['skill']=$skill;}
 $sql.=" GROUP BY u.user_id,u.full_name,u.area,u.bio,u.profile_photo,wp.headline,wp.experience_years,wp.starting_price,wp.price_note ORDER BY avg_rating DESC,u.created_at DESC";

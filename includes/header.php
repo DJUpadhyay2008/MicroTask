@@ -29,6 +29,7 @@ $flashMessage = getFlash();
         <div class="nav-actions">
             <?php if ($loggedInUser): ?>
                 <a class="login-link" href="<?= $baseUrl ?>/dashboard.php">Dashboard</a>
+                <a class="login-link" href="<?= $baseUrl ?>/hire/requests.php">Hire Requests</a>
                 <form class="logout-form" method="post" action="<?= $baseUrl ?>/logout.php">
                     <input type="hidden" name="csrf_token" value="<?= e(csrfToken()) ?>">
                     <button class="logout-button" type="submit">Log out</button>

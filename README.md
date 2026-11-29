@@ -64,3 +64,16 @@ The seed is designed to be re-run without duplicating its demo accounts, portfol
 **Worker login pattern:** `worker001@microtask.test` through `worker100@microtask.test`
 
 The complete list of fictional names, emails, roles and the shared demo password is in `database/demo_credentials.csv`. These are local-only demo credentials and cannot receive email. Do not use this password for real accounts.
+
+
+## Demo dataset (fictional test accounts)
+
+Run `database/seed_demo_data.sql` in phpMyAdmin after importing `database/microtask_db.sql`. The seed creates:
+- 200 customer accounts and 100 worker accounts (300 total).
+- 100 worker profiles with Vadodara localities, skills, experience, availability and starting prices.
+- 300 portfolio samples using local SVG artwork in `assets/demo-portfolio/`.
+- 300 completed sample tasks and assignments, approved submissions, paid payment records, and 600 two-way reviews.
+
+The seed is designed to be re-run without duplicating its demo accounts, portfolio entries, tasks, assignments, submissions, payments or reviews.
+
+All demo accounts use the same temporary password, shared separately with the project owner. Account emails follow the patterns `customer001@microtask.test` through `customer200@microtask.test` and `worker001@microtask.test` through `worker100@microtask.test`. These are fictional local-only accounts and cannot receive email. Never use demo credentials for real accounts.

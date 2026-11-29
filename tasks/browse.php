@@ -1,0 +1,18 @@
+<?php
+require_once __DIR__.'/../includes/auth.php';requireLogin();require_once __DIR__.'/../config/database.php';
+$search=trim($_GET['q']??'');$area=trim($_GET['area']??'');$category=(int)($_GET['category']??0);
+$sql="SELECT t.task_id,t.title,t.description,t.budget_type,t.budget,t.area,t.deadline,t.created_at,u.full_name owner_name,c.category_name,(SELECT COUNT(*) FROM proposals p WHERE p.task_id=t.task_id AND p.status='pending') proposal_count FROM tasks t JOIN users u ON u.user_id=t.owner_id JOIN categories c ON c.category_id=t.category_id WHERE t.status='open'";
+$params=[];
+if($search!==''){$sql.=" AND (t.title LIKE :q1 OR t.description LIKE :q2 OR c.category_name LIKE :q3)";$like='%'.$search.'%';$params['q1']=$like;$params['q2']=$like;$params['q3']=$like;}
+if($area!==''){$sql.=" AND t.area LIKE :area";$params['area']='%'.$area.'%';}
+if($category>0){$sql.=" AND t.category_id=:category";$params['category']=$category;}
+$sql.=" ORDER BY t.created_at DESC";
+$stmt=$pdo->prepare($sql);$stmt->execute($params);$tasks=$stmt->fetchAll();
+$categories=$pdo->query("SELECT category_id,category_name FROM categories WHERE status='active' ORDER BY category_name")->fetchAll();
+$pageTitle='Find Tasks — MicroTask';require_once __DIR__.'/../includes/header.php';
+?>
+<main class="container tasks-page"><div class="page-heading"><div><span class="eyebrow">LOCAL OPPORTUNITIES</span><h1>Find your next task.</h1><p>Explore work posted by people and small businesses around Vadodara.</p></div><a class="btn btn-primary" href="create.php">＋ Post a task</a></div>
+<form class="task-filter form-panel" method="get"><label>Search tasks<input type="search" name="q" value="<?=e($search)?>" placeholder="Search title, description or category"></label><div class="form-row"><label>Area<input name="area" value="<?=e($area)?>" placeholder="e.g. Akota"></label><label>Category<select name="category"><option value="0">All categories</option><?php foreach($categories as $c):?><option value="<?=(int)$c['category_id']?>" <?=$category===(int)$c['category_id']?'selected':''?>><?=e($c['category_name'])?></option><?php endforeach;?></select></label></div><button class="btn btn-secondary" type="submit">Apply filters</button> <a class="text-link" href="browse.php">Clear</a></form>
+<div class="task-results-heading"><h2>Open tasks</h2><span><?=count($tasks)?> found</span></div>
+<?php if(!$tasks):?><div class="empty-state"><h3>No open tasks match these filters</h3><p>Try another search or check back soon. You can also post a task if you need help with something.</p><a class="btn btn-primary" href="create.php">Post the first task</a></div><?php else:?><div class="task-list"><?php foreach($tasks as $t):?><article class="task-card"><div class="task-card-main"><span class="task-category"><?=e($t['category_name'])?></span><h3><a href="view.php?id=<?=(int)$t['task_id']?>"><?=e($t['title'])?></a></h3><p><?=e(mb_strimwidth($t['description'],0,220,'…'))?></p><div class="task-meta"><span>⌖ <?=e($t['area'])?></span><span>Posted by <?=e($t['owner_name'])?></span><span><?= (int)$t['proposal_count']?> proposals</span></div></div><div class="task-card-side"><strong><?=$t['budget']!==null?'₹'.number_format((float)$t['budget'],0):'Budget open'?></strong><small><?=$t['budget_type']==='bidding'?'Open to offers':'Fixed budget'?></small><?php if($t['deadline']):?><small>Due <?=e($t['deadline'])?></small><?php endif;?><a class="btn btn-secondary" href="view.php?id=<?=(int)$t['task_id']?>">View task</a></div></article><?php endforeach;?></div><?php endif;?></main>
+<?php require_once __DIR__.'/../includes/footer.php';?>
